@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Time Tracking Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="panel">
+      <aside class="profile">
+        <div class="profile-card">
+          <div class="avatar">
+            <img src="./images/image-ulum.png" alt="Jeremy Robson" />
+          </div>
+          <p class="report-for">I am a developer</p>
+          <h1 class="name">bahrul ulum</h1>
+        </div>
+        <nav class="timeframes" aria-label="Timeframe">
+          <button class="tf-btn active" data-range="daily">Daily</button>
+          <button class="tf-btn" data-range="weekly">Weekly</button>
+          <button class="tf-btn" data-range="monthly">Monthly</button>
+        </nav>
+      </aside>
+
+      <section id="cards" class="cards" aria-live="polite">
+        <!-- Card items rendered by script.js -->
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

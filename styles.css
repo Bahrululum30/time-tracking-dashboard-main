@@ -1,0 +1,127 @@
+:root{
+  --bg:#eef2f6;
+  --panel:#0f1724;
+  --card:#111827;
+  --muted:rgba(255,255,255,0.7);
+  --glass: rgba(255,255,255,0.04);
+  --radius:12px;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+/* Stage (center dark panel) */
+.stage{width:100%;max-width:1100px}
+.panel{
+  background:linear-gradient(180deg,#0b1221 0%, #0f1724 100%);
+  padding:40px;
+  border-radius:18px;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:24px;
+  box-shadow:0 20px 40px rgba(2,6,23,0.5);
+}
+
+/* Profile left column */
+.profile-card{
+  background:linear-gradient(180deg,#5847eb 0%, #6f56ff 100%);
+  color:white;
+  padding:22px;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.avatar{
+  width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,0.2);
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.report-for{font-size:13px;opacity:0.9}
+.name{font-size:22px;line-height:1;margin-top:6px}
+
+/* timeframe controls */
+.timeframes{
+  margin-top:18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:rgba(255,255,255,0.03);
+  padding:14px;border-radius:12px;
+}
+.tf-btn{
+  background:transparent;border:0;color:rgba(255,255,255,0.6); text-align:left;padding:8px 0;cursor:pointer;font-weight:600;
+}
+.tf-btn.active{color:white; text-decoration:underline}
+
+/* Cards grid */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  align-content:start;
+}
+
+/* Activity card */
+.card{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  background:#111827;
+  padding:22px;
+  color:white;
+  min-height:120px;
+}
+.card .top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+.card .title{font-weight:700}
+.card .dots{opacity:0.8}
+.card .hours{font-size:36px;margin-top:10px;font-weight:700}
+.card .previous{opacity:0.6;font-size:13px;margin-top:6px}
+
+/* colored accent band (top right corner) */
+.card::before{
+  content:"";
+  position:absolute;
+  right:0;
+  top:0;
+  width:100%;
+  height:60px;
+  transform:translateY(-20px) translateX(20px) rotate(8deg);
+  border-radius:8px;
+  z-index:0;
+  opacity:0.95;
+  pointer-events:none;
+}
+
+/* Specific colors per activity (map by data-title) */
+.card.work::before{background:linear-gradient(135deg,#ff8b64,#ff3b30)}
+.card.play::before{background:linear-gradient(135deg,#56e5ff,#2f8bff)}
+.card.study::before{background:linear-gradient(135deg,#ff77a9,#ff4f9a)}
+.card.exercise::before{background:linear-gradient(135deg,#6aff9e,#3ad66d)}
+.card.social::before{background:linear-gradient(135deg,#a98bff,#7b5bff)}
+.card.self-care::before{background:linear-gradient(135deg,#ffd76b,#ffb84d)}
+
+/* ensure text above accents */
+.card > *{position:relative;z-index:1}
+
+/* responsive */
+@media (max-width:900px){
+  .panel{grid-template-columns:1fr; padding:22px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .profile{order:1}
+}
+@media (max-width:520px){
+  .cards{grid-template-columns:1fr}
+}
